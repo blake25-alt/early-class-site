@@ -1,0 +1,149 @@
+@import "tailwindcss" source(none);
+@source "../docs/index.html";
+
+@theme {
+  --color-night: #172842;
+  --color-paper: #fbf8f1;
+  --color-sun: #f4a45e;
+  --color-ink-muted: #4c586b;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-night antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #bc5519;
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+
+  .skip-link {
+    @apply absolute z-10 rounded bg-white px-4 py-2;
+    inset-inline-start: 1rem;
+    inset-block-start: 0.75rem;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .site-header {
+    @apply border-b border-night/15;
+  }
+
+  .header-inner {
+    @apply flex flex-wrap items-center justify-between gap-4 py-4;
+  }
+
+  .brand {
+    @apply font-semibold;
+  }
+
+  .site-nav {
+    @apply flex w-full flex-wrap gap-x-5 gap-y-3 text-sm sm:w-auto;
+  }
+
+  .site-nav a:hover {
+    @apply underline underline-offset-4;
+  }
+
+  .menu-toggle:not([hidden]) {
+    @apply rounded-md border border-night/30 px-3 py-2 text-sm font-medium;
+  }
+
+  @media (min-width: 40rem) {
+    .menu-toggle:not([hidden]) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 39.999rem) {
+    .site-nav[data-collapsed="true"] {
+      display: none;
+    }
+  }
+
+  .hero {
+    @apply pt-12 sm:pt-20;
+  }
+
+  .hero h1 {
+    @apply mt-3 max-w-[12ch] text-5xl leading-none font-semibold tracking-tight sm:text-7xl;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold tracking-widest uppercase;
+  }
+
+  .placement {
+    @apply rounded-2xl border border-dashed border-sun bg-night p-6 text-white sm:p-8;
+  }
+
+  .placement h2,
+  .placement h3 {
+    @apply my-3 text-2xl font-semibold;
+  }
+
+  .placement .eyebrow {
+    @apply text-sun;
+  }
+
+  .placement .placeholder {
+    @apply text-white/80;
+  }
+
+  .placement-light {
+    @apply border-night/30 bg-sun/20 text-night;
+  }
+
+  .placement-light .eyebrow,
+  .placement-light .placeholder {
+    @apply text-ink-muted;
+  }
+
+  .section-title {
+    @apply text-3xl font-semibold tracking-tight sm:text-4xl;
+  }
+
+  .topic-card {
+    @apply rounded-xl border border-night/15 bg-white p-5;
+  }
+
+  .topic-card h3 {
+    @apply mb-3 text-xl font-semibold;
+  }
+
+  .placeholder {
+    @apply leading-relaxed text-ink-muted;
+  }
+
+  .source-section {
+    @apply border-t border-night/20 pt-8;
+  }
+}
+.ad-pulse {
+  border: 2px solid #c2410c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ad-pulse {
+    animation: ad-glow 1.5s ease-in-out 5;
+  }
+}
+
+@keyframes ad-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgb(234 88 12 / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(234 88 12 / 30%);
+  }
+}
