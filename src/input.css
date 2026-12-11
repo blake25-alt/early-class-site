@@ -147,3 +147,17 @@
     box-shadow: 0 0 0 5px rgb(234 88 12 / 30%);
   }
 }
+#research .topic-card {
+  display: flex;
+  flex-direction: column;
+}
+
+#research .topic-card > figure {
+  margin: 0.375rem 0 0.75rem;
+}
+
+#research .topic-card > p:last-child {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
